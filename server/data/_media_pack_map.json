@@ -291,5 +291,7 @@
  "MED0273": "runpack",
  "MED0309": "runpack",
  "MED0299": "footpack",
- "MED0311": "footpack"
+ "MED0311": "footpack",
+ "MED0310": "velopack",
+ "MED0313": "runpack"
 }

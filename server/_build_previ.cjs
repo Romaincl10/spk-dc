@@ -76,6 +76,11 @@ const probaOverrideOf = title => {
   for (const [code, v] of Object.entries(PROBA_OVERRIDE)) if ((title || '').toUpperCase().includes(code)) return v;
   return null;
 };
+// Devis en attente de validation (écran Furious) à injecter dans "projets créés cette semaine" (demande Romain 26/11).
+// Ils restent dans le pipe à leur proba Furious ; ils sont EN PLUS comptés comme créés la semaine du reporting.
+const PROMOTE_TO_WEEKLY = ['SPK0633', 'SEEDING BOXS JULES', 'SPK0554', 'SPK0532'];
+const isPromotedWeekly = title => { const c = (title || '').toUpperCase(); return PROMOTE_TO_WEEKLY.some(x => c.includes(x));
+};
 const isPaidMedia = title => PAID_MEDIA_CA_EQ_MB.some(c => (title || '').toUpperCase().includes(c));
 // Correction manuelle de la MB% (bug de marge côté Furious). code projet -> taux de MB.
 const MB_OVERRIDE = { 'SPK0156': 0.35, 'SPK0471': 0.5286 }; // ITS UTMB 26 : marge Furious erronée (~9%), forcée à 35% ; SPK0471 OP CO adidas x Decathlon : MB réelle 52,86%
@@ -275,6 +280,19 @@ allProp.filter(p => EN_COURS.includes(p.pipe_name)).forEach(p => {
   r.mbSource = 'override (bug Furious)';
 });
 
+// Règle Romain (26/11) : une MB à 100% sur un devis = ligne d'achat non saisie (erreur) -> ramenée
+// à 48% (MB moyenne). Exempté : paid media (CA=MB légitime) et overrides manuels (bug Furious déjà traité).
+const MB_FLOOR_100 = 0.48;
+[...o2.values()].forEach(r => {
+  if (/paid|override/i.test(r.mbSource || '')) return;
+  if (r.mbPct < 99.9) return;
+  r.mbPct = MB_FLOOR_100 * 100;
+  r.caPondMB = r.caPond * MB_FLOOR_100;
+  r.monthsMB = r.months.map(v => v * MB_FLOOR_100);
+  r.totalMB = r.total * MB_FLOOR_100;
+  r.mbSource = 'plafond 100%->48% (saisie achat manquante)';
+});
+
 // Override MB en montant fixe (€) — signés (répartition mensuelle rescalée au prorata)
 [...o1.values()].forEach(r => {
   const v = mbEurOf(r.project);
@@ -381,6 +399,34 @@ WEEKLY_MANUAL_PROJECTS.forEach(m => {
     projectsThisWeek.push({ company: m.company, referent: m.referent, project: m.project,
       ca: m.ca, mb: m.mb, mbPct: m.ca > 0 ? m.mb / m.ca * 100 : 0, media: m.media, pack: m.pack, created: m.signedDate });
   }
+});
+// Devis "en attente de validation" (écran Furious) comptés comme projets créés la semaine de leur validation
+// (demande Romain 26/11). CA/MB tirés du devis (SPK0532 retraité paid). Restent par ailleurs dans le pipe.
+const PROMOTED_WEEKLY = [
+  { id: '262980', signedDate: '2026-11-26' }, // SPK0633 NB-Vidéo Marseille Cassis
+  { id: '262930', signedDate: '2026-11-26' }, // Seeding Boxs Jules
+  { id: '262894', signedDate: '2026-11-26' }, // SPK0554 Film IA Lacoste x Australian Open 2027
+  { id: '262871', signedDate: '2026-11-26' }, // SPK0532 Paid Media Ticketing 2027
+];
+const codeOfTitle = t => { const x = /((?:SPK|MED|DC)\d{3,4})/i.exec(t || ''); return x ? x[1].toUpperCase() : null; };
+PROMOTED_WEEKLY.forEach(m => {
+  if (!(m.signedDate >= wkStart && m.signedDate <= wkEnd)) return;
+  const p = allProp.find(x => String(x.id) === m.id);
+  if (!p) return;
+  // anti-doublon : si le projet est déjà présent (créé nativement cette semaine), ne pas réinjecter
+  const codeP = codeOfTitle(p.title);
+  if (codeP && projectsThisWeek.some(x => codeOfTitle(x.project) === codeP)) return;
+  const company = p.company_name || '—';
+  const _amMan = achatMediaManuelOf(p.title);
+  const factor = p.project_id ? amFactor(p.project_id) : 1;
+  const ca = Math.max(0, (Number(p.discounted_amount) || Number(p.amount) || 0) * factor - (_amMan || 0));
+  const mb = ca * (_amMan ? 1 : devisMB(p.id, company, ca).pct);
+  projectsThisWeek.push({
+    company: aliasCompany(decodeHtml(company)), referent: decodeHtml(p.assigned_to || '—'),
+    project: decodeHtml(p.title || String(p.id)) + ' (validé)',
+    ca, mb, mbPct: ca > 0 ? mb / ca * 100 : 0,
+    media: isMediaItem(p.cf_mdias, p.title), pack: null, created: m.signedDate,
+  });
 });
 projectsThisWeek.sort((a, b) => b.ca - a.ca);
 
