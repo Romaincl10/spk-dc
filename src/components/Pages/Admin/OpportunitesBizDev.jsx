@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { ArrowUpRight, Radar, Target, Users, CalendarDays, Lightbulb, Check, Flame } from 'lucide-react';
+import { ArrowUpRight, Radar, Target, Users, CalendarDays, Lightbulb, Check, Flame, X } from 'lucide-react';
 import { apiFetch } from '../../../utils/api';
 
 const CAT_COLORS = {
@@ -45,6 +45,17 @@ function OppCard({ c, bucket, onIntegrated }) {
   const [busy, setBusy] = useState(null);
   const [addedM, setAddedM] = useState(false);
   const [addedC, setAddedC] = useState(false);
+  const [removing, setRemoving] = useState(false);
+
+  const dismiss = async (e) => {
+    e.stopPropagation();
+    if (removing) return;
+    setRemoving(true);
+    try {
+      await apiFetch('/api/data/opportunites-bizdev/dismiss', { method: 'POST', body: JSON.stringify({ bucket, id: c.id }) });
+      onIntegrated && onIntegrated();
+    } catch (err) { console.error('[BizDevOpp] dismiss', err); setRemoving(false); }
+  };
 
   const add = async (parts, key) => {
     if (busy) return;
@@ -67,6 +78,12 @@ function OppCard({ c, bucket, onIntegrated }) {
   return (
     <div className="group relative rounded-2xl border border-[#262626] overflow-hidden flex flex-col hover:border-[#3a3a3a] transition-colors"
       style={{ background: 'linear-gradient(180deg,#161616 0%,#0d0d0d 100%)', boxShadow: '0 8px 30px rgba(0,0,0,.35)' }}>
+
+      {/* Retirer la carte (pas intéressé) : dismiss persistant */}
+      <button onClick={dismiss} disabled={removing} title="Pas intéressé : retirer cette carte"
+        className="absolute top-2 right-2 z-20 w-6 h-6 rounded-full flex items-center justify-center text-[#777] bg-[#0d0d0d]/70 hover:text-[#e63946] hover:bg-[#e63946]/15 transition-colors disabled:opacity-40">
+        <X size={14} />
+      </button>
 
       {/* Hero : logo + marque, bandeau degrade a la couleur de l'univers */}
       <div className="relative px-4 pt-4 pb-3" style={{ background: `linear-gradient(135deg, ${col}26 0%, ${col}08 45%, transparent 75%)` }}>

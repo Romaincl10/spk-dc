@@ -1455,6 +1455,21 @@ app.get('/api/data/opportunites-bizdev', auth.authMiddleware, (req, res) => {
   res.json({ prospects: opp.getDC('BizDev-Prospects'), clients: opp.getDC('BizDev-Clients') });
 });
 
+// Dismiss persistant d'une carte Biz Dev : on la retire ET on mémorise sa signature,
+// pour qu'elle ne revienne pas au reseed quotidien.
+const BIZDEV_DISMISSED_FILE = path.join(DATA_DIR, 'bizdev_dismissed.json');
+const bizdevSig = c => `${(c && c.client) || ''}|${(c && c.moment && c.moment.title) || ''}|${(c && c.concept && c.concept.name) || ''}`;
+function loadBizdevDismissed() { try { return new Set(JSON.parse(fs.readFileSync(BIZDEV_DISMISSED_FILE, 'utf8'))); } catch (e) { return new Set(); } }
+function saveBizdevDismissed(set) { try { fs.writeFileSync(BIZDEV_DISMISSED_FILE, JSON.stringify([...set], null, 1), 'utf8'); } catch (e) { console.error('[BizDevOpp] dismissed save', e.message); } }
+
+app.post('/api/data/opportunites-bizdev/dismiss', auth.authMiddleware, (req, res) => {
+  const { bucket, id } = req.body;
+  if (!bucket || !id) return res.status(400).json({ error: 'bucket, id requis' });
+  const card = opp.getCard(bucket, id);
+  if (card) { const d = loadBizdevDismissed(); d.add(bizdevSig(card)); saveBizdevDismissed(d); }
+  res.json({ success: true, dismissed: opp.removeCard(bucket, id) });
+});
+
 // Board farming collaboratif : tout utilisateur authentifié (DC comme admin) peut sauvegarder.
 app.put('/api/data/farming', auth.authMiddleware, (req, res) => {
   const { dc, client, data, delete: del } = req.body;
@@ -1942,9 +1957,11 @@ app.listen(PORT, () => {
   if (process.env.SEED_BIZDEV_OPP !== 'false') {
     try {
       const bd = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'bizdev_opportunites.json'), 'utf8'));
-      const np = opp.setDC('BizDev-Prospects', bd.prospects || []);
-      const nc = opp.setDC('BizDev-Clients', bd.clients || []);
-      console.log(`[SPK DC] Seed opportunités Biz Dev : ${np} prospects, ${nc} clients`);
+      const dism = loadBizdevDismissed();
+      const keep = arr => (arr || []).filter(c => !dism.has(bizdevSig(c)));
+      const np = opp.setDC('BizDev-Prospects', keep(bd.prospects));
+      const nc = opp.setDC('BizDev-Clients', keep(bd.clients));
+      console.log(`[SPK DC] Seed opportunités Biz Dev : ${np} prospects, ${nc} clients (${dism.size} rejetées masquées)`);
     } catch (e) { console.error('[SPK DC] Seed opportunités Biz Dev:', e.message); }
   }
 });
