@@ -469,6 +469,52 @@
         "offer": "Event + Digital",
         "budget": "60-100 k€"
       }
+    },
+    {
+      "client": "Intermarché",
+      "cat": "Football",
+      "date": "2026-12-03",
+      "hot": true,
+      "signal": "confirme",
+      "source": {
+        "name": "Sport Business Club",
+        "url": "https://www.sportbusiness.club/intermarche-grand-prix-strategies-du-sport-et-de-lesport-2026/"
+      },
+      "actu": "Intermarché remporte le Grand Prix Stratégies du Sport et de l'Esport 2026 (remise le 2 décembre) pour sa campagne « Les Petits Clubs » sur le football amateur, conçue par Romance Agency. Première pour l'enseigne, partenaire de la FFF.",
+      "insight": "L'enseigne est légitimée sur le terrain du football amateur et dispose d'un partenariat FFF actif : c'est le moment de lui proposer une extension de la plateforme avec un relais local et du contenu, avant la prochaine vague de budgets.",
+      "moment": {
+        "date": "Janvier 2027",
+        "title": "Capitaliser sur le Grand Prix Stratégies du Sport"
+      },
+      "concept": {
+        "name": "Les Petits Clubs, saison 2",
+        "desc": "Prolonger la plateforme football amateur : tournée de clubs, contenus d'histoires locales et activation en magasin autour de la FFF.",
+        "offer": "Brand Content + Event",
+        "budget": "80-150 k€"
+      }
+    },
+    {
+      "client": "Hoka",
+      "cat": "Running",
+      "date": "2026-12-03",
+      "hot": true,
+      "signal": "confirme",
+      "source": {
+        "name": "Sport Business Club",
+        "url": "https://www.sportbusiness.club/intermarche-grand-prix-strategies-du-sport-et-de-lesport-2026/"
+      },
+      "actu": "Hoka et l'association Sine Qua Non reçoivent le coup de coeur du jury du Grand Prix Stratégies du Sport 2026 pour « The Missing Wave », opération signée Pavillon Noir (remise le 2 décembre).",
+      "insight": "Hoka investit dans des activations à portée sociale et vient d'être récompensée avec une autre agence : porte d'entrée pour proposer une reco complémentaire sur le running et le trail en France, en visant le prochain brief.",
+      "moment": {
+        "date": "Janvier 2027",
+        "title": "Reprise de contact après le prix Stratégies du Sport"
+      },
+      "concept": {
+        "name": "Hoka Run Club Tour",
+        "desc": "Programme de sorties running communautaires en villes françaises, avec contenus social et partenariats de clubs locaux.",
+        "offer": "Event + Digital",
+        "budget": "50-90 k€"
+      }
     }
   ],
   "clients": [
