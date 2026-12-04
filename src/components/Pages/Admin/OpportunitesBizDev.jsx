@@ -42,6 +42,7 @@ function Logo({ client, col }) {
 
 function OppCard({ c, bucket, onIntegrated }) {
   const col = colorFor(c);
+  const isRumor = c.signal === 'rumeur';
   const [busy, setBusy] = useState(null);
   const [addedM, setAddedM] = useState(false);
   const [addedC, setAddedC] = useState(false);
@@ -76,7 +77,7 @@ function OppCard({ c, bucket, onIntegrated }) {
   const hasC = c.concept && !addedC;
 
   return (
-    <div className="group relative rounded-2xl border border-[#262626] overflow-hidden flex flex-col hover:border-[#3a3a3a] transition-colors"
+    <div className={`group relative rounded-2xl border overflow-hidden flex flex-col transition-colors ${isRumor ? 'border-dashed border-[#f59e0b]/45 hover:border-[#f59e0b]/70' : 'border-[#262626] hover:border-[#3a3a3a]'}`}
       style={{ background: 'linear-gradient(180deg,#161616 0%,#0d0d0d 100%)', boxShadow: '0 8px 30px rgba(0,0,0,.35)' }}>
 
       {/* Retirer la carte (pas intéressé) : dismiss persistant */}
@@ -95,6 +96,7 @@ function OppCard({ c, bucket, onIntegrated }) {
               <span className="text-[9px] font-extrabold uppercase tracking-[0.14em] px-2 py-0.5 rounded-full"
                 style={{ color: col, backgroundColor: `${col}1f`, border: `1px solid ${col}45` }}>{c.cat}</span>
               {c.hot && <span className="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-full text-[#e63946] bg-[#e63946]/12 border border-[#e63946]/45 flex items-center gap-0.5"><Flame size={9} /> chaud</span>}
+              {isRumor && <span className="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-full text-[#f59e0b] bg-[#f59e0b]/12 border border-dashed border-[#f59e0b]/55 flex items-center gap-0.5"><Radar size={9} /> rumeur</span>}
               {c.date && <span className="text-[9px] font-bold text-[#9a9a9a] bg-[#ffffff0d] border border-[#ffffff14] px-2 py-0.5 rounded-full">{c.date}</span>}
             </div>
           </div>
