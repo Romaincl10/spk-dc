@@ -515,6 +515,28 @@
         "offer": "Event + Digital",
         "budget": "50-90 k€"
       }
+    },
+    {
+      "client": "Bitpanda",
+      "cat": "Crypto",
+      "date": "2026-11-26",
+      "signal": "rumeur",
+      "source": {
+        "name": "Le Café du Sport Biz (d'après Décideurs)",
+        "url": "https://www.lecafedusportbiz.fr/p/kilmer-sport-ventures-structure-le-mode-le-ste-phanois-allianz-s-active-sut-twitch-12-offres-d-emplo"
+      },
+      "actu": "Selon la newsletter du Café du Sport Biz du 26/11, le PSG perdrait prématurément Bitpanda, sponsor à environ 5 M€ par an. Non confirmé officiellement à ce stade.",
+      "insight": "Si la sortie se confirme, Bitpanda dispose d'un budget de visibilité en France à redéployer et d'une audience football à ne pas lâcher : fenêtre pour proposer un nouveau terrain d'expression, plus souple qu'un maillot.",
+      "moment": {
+        "date": "Hiver 2026-27",
+        "title": "Redéploiement du budget Bitpanda après le PSG"
+      },
+      "concept": {
+        "name": "Bitpanda Fan Lab",
+        "desc": "Dispositif d'activation fans et contenus créateurs sur un ou deux événements football/sport FR, sans dépendre d'un seul droit.",
+        "offer": "Brand Content + Social",
+        "budget": "60-100 k€"
+      }
     }
   ],
   "clients": [
@@ -731,6 +753,29 @@
         "name": "Rive Gauche, 50 ans",
         "desc": "Série de contenus et de runs d'avant-course sur le nouveau tracé, avec la communauté Asics et des ambassadeurs.",
         "offer": "Brand Content + Event",
+        "budget": "50-90 k€"
+      }
+    },
+    {
+      "client": "Decathlon",
+      "cat": "Tennis",
+      "date": "2026-12-02",
+      "hot": true,
+      "signal": "confirme",
+      "source": {
+        "name": "Le Café du Sport Biz (relais Sport Business Club)",
+        "url": "https://www.lecafedusportbiz.fr/p/cofidis-prolonge-son-engagement-jusqu-en-2030-l-hommage-de-de-cathlon-a-monfils-9-offres-d-emploi-et"
+      },
+      "actu": "Decathlon rend hommage à Gaël Monfils, qui arrête sa carrière fin 2026, avec un dispositif utilisant l'IA (titre Sport Business Club du 02/12). Monfils est lié à Artengo depuis 2022.",
+      "insight": "Decathlon capitalise sur un ambassadeur de légende au moment de sa sortie : l'enjeu est de prolonger l'émotion vers la communauté tennis amateur et la vente Artengo.",
+      "moment": {
+        "date": "Déc 2026 - Janv 2027",
+        "title": "Retraite de Monfils : prolonger l'hommage Decathlon"
+      },
+      "concept": {
+        "name": "Génération Monfils",
+        "desc": "Tournée de clubs et contenus créateurs autour du style Monfils pour convertir l'hommage en pratique amateur.",
+        "offer": "Event + Brand Content",
         "budget": "50-90 k€"
       }
     }
